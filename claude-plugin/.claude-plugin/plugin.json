@@ -1,7 +1,7 @@
 {
   "name": "hireko-open-plugin",
-  "version": "0.4.1",
-  "description": "Hireko recruiting for Claude: create AI interview links and search jobs, with secure Hireko sign-in.",
+  "version": "0.5.0",
+  "description": "Find jobs by title and open interview videos and summaries in Hireko. Participants accept recording terms first. The shared server also supports interview setup and candidate assessment results.",
   "repository": "https://github.com/Hireko-Harness-Public-Integration/claude_remote_hireko_plugin",
   "homepage": "https://hireko.ai",
   "privacyPolicyUrl": "https://hireko.ai/privacy",
@@ -9,11 +9,9 @@
   "keywords": [
     "hireko",
     "recruiting",
-    "recruiter",
-    "hiring",
-    "interview",
-    "candidates",
-    "job-search"
+    "job-search",
+    "interview-recordings",
+    "summaries"
   ],
   "skills": "./skills/",
   "author": {
