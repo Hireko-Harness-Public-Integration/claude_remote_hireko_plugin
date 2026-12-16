@@ -1,56 +1,69 @@
-# Hireko for Claude
+# Hireko AI Interviewer for Claude
 
-Connect your Hireko recruiter account to search jobs and create interview links. Works in Claude on the web, Claude Desktop and Claude Code. Nothing runs on your computer: the plugin connects Claude to Hireko's hosted server, and you sign in on Hireko's own page.
+Turn a job title into a draft video interview invitation. Review the details in Claude, then confirm to create the job and its interview link in [Hireko](https://hireko.ai). You can also find existing openings and open their recordings and summaries in the signed-in Hireko dashboard.
+
+## Try it with your recruiter account
+
+Use the `hireko-recruiting` skill. In Claude Code, type `/hireko-open-plugin:hireko-recruiting` followed by a request.
+
+| Goal | Example request |
+| --- | --- |
+| Draft a job description | “Draft a video interview for a Data Engineer. Suggest responsibilities and show me a preview.” |
+| Adjust the draft | “Make it 20 minutes and keep the invitation open for two weeks. Show me the changes before creating it.” |
+| Retrieve a link | “Is the interview link ready for the setup we just submitted?” |
+| Find a job | “Find our Platform Engineer openings. Show the dates and job IDs.” |
+| Search by skill | “Which jobs require both Python and AWS?” |
+| Review a recording | “Give me the Results link for the job I selected.” |
+
+## Two links for different people
+
+**Participant interview link.** Start with the job title. The skill can suggest a description, location, length and availability window. Confirm the company and recruiter email privately. Check the dates, time zone and other details in the final preview. Approving it creates a job and an interview link. You choose whom to share the link with. The skill does not email participants.
+
+**Recruiter Results link.** Select the right opening by title, date and ID. Open **Results** for the published job in Hireko, find the participant, then choose **Play** or **AI Summary** when available. Keep this link private. A job can exist before anyone completes an interview.
+
+## AI interviews and recording consent
+
+Tell participants before sharing an invitation that Hireko conducts the interview using AI and may record audio and video for evaluation. On the interview setup page, participants must accept Hireko’s Terms and Conditions before continuing. The linked terms explain recording and data use. The Claude plugin itself does not use the camera or microphone.
+
+## What the skill and connector can access
+
+The skill searches jobs, creates a job and invitation after confirmation, and retrieves existing links. It leaves playback and summaries in Hireko and does not score, rank or recommend applicants.
+
+The shared connector also offers assessment tools outside this skill. A separate call to those tools can return candidate contact details, scores and percentiles to Claude, even if the chat reply only shows a link. The skill’s instructions do not change the account’s permissions on the server.
 
 ## Install and connect
 
-1. Install the **Hireko** plugin from the Claude directory. The plugin brings the Hireko connector with it, so there is no URL to type.
-2. Connect Hireko:
-   - **Claude on the web or Claude Desktop:** open **Customize → Connectors**, find **HirekoOpenPlugin** (added by the Hireko plugin) and choose **Connect**.
-   - **Claude Code:** run `/mcp`, choose **HirekoOpenPlugin** and then **Authenticate**.
-3. On Hireko's sign-in page, enter your **company** (the `<company>` in your recruiter site address `recruiter-<company>.hireko.ai`) and sign in with your recruiter account. Hireko returns you to Claude.
-4. Ask Claude to search for a job using skills you specify, or to create an interview link.
+In Claude Code, install the hosted plugin from this repository.
 
-To change company, disconnect Hireko and connect again.
+```text
+/plugin install hireko-open-plugin --marketplace Hireko-Harness-Public-Integration/claude_remote_hireko_plugin
+```
 
-## Example prompts
-
-- **Find jobs by skill:** "Find my open Hireko jobs that need Python and AWS."
-- **Narrow a search:** "Show up to 20 Hireko jobs that need both React and TypeScript, newest first, including expired ones."
-- **Create an interview link:** "Create a 30-minute Hireko interview link for a Backend Engineer at Acme in Austin, open from 1 March to 31 March. Use recruiter@example.com as the recruiter email. Here is the job description: ..."
-- **Check on an interview link:** "Is the interview link for job group ID `<job group ID>` ready yet?"
-
-Claude asks for any required details you leave out before it creates an interview link.
+1. In Claude on the web or Claude Desktop, install the **Hireko** plugin when available. It includes the hosted connector.
+2. In **Customize → Connectors**, choose **HirekoOpenPlugin** and select **Connect**. In Claude Code, use `/mcp`, select **HirekoOpenPlugin**, then **Authenticate**.
+3. Enter the company name from your Hireko recruiter address and sign in on Hireko’s page. Never enter credentials in chat. Disconnect and reconnect to change companies.
 
 ## Troubleshooting
 
 | Problem | What to do |
 | --- | --- |
-| Claude says you need to sign in, or your session expired | Connect Hireko again from **Customize → Connectors**, or run `/mcp` in Claude Code. |
-| You signed in to the wrong company | Disconnect Hireko, connect again and enter the correct company. |
-| A tool reports insufficient permissions | Ask your Hireko administrator for access. |
-| A job search returns nothing | Include at least one skill. Try fewer or broader skills, match any skill instead of all, or include expired jobs. |
-| An interview link is still being created | Wait a little, then ask Claude to check it using the job group ID it gave you. Do not create a second one. |
-| Interview setup stopped | That setup cannot resume. Tell Claude if you want to start over with a new link. |
+| Sign-in expired or the company is wrong | Reconnect Hireko in Claude and select the correct company. |
+| Access denied | Ask your Hireko administrator to check your permissions. |
+| No matching job | Try a shorter title or fewer skills. Check that you selected the right company. |
+| Invitation pending | Keep the setup group ID and ask Claude to check it later. Avoid creating a duplicate. |
+| Setup stopped | Check the existing job in Hireko. Review and approve a fresh setup only if you need to start over. |
+| No video or summary | Check the published job’s Results page. Recordings and summaries may be unavailable. |
 
-If the problem continues, email developer_hireko@hireko.ai with what you asked Claude to do and the error message. Do not send passwords or candidate data.
+For help, email developer_hireko@hireko.ai with the error message. Leave out credentials, invitation links and candidate data.
 
-## Tell candidates about AI and recording
+## Connect without the plugin
 
-Hireko interviews are conducted by AI and can be recorded on video. Before you share an interview link, tell candidates both of these things and follow the consent and recording laws that apply to them.
-
-## Without the plugin
-
-You can also add Hireko as a custom connector. Open **Customize → Connectors**, add a custom connector named **Hireko** with the URL below and choose **Connect**. If Claude asks how to register the OAuth client, select **Register automatically**.
+To use the hosted server directly, add a custom connector named **Hireko** under **Customize → Connectors**. Use the URL below, select **Connect** and choose **Register automatically** if prompted. This connects the server without installing the guided skill.
 
 ```text
 https://g9i0f9d0uk.execute-api.us-west-1.amazonaws.com/hirekomcpoauthservice/stage/prod/tenant/alltenants/mcp
 ```
 
-## Data and access
-
-Claude sends tool requests to Hireko on behalf of the signed-in recruiter, and results can include candidate details and scores even when you ask Claude to display only a link. Claude keeps the sign-in; enter credentials only on the Hireko sign-in page, never in chat. If your session expires, Claude asks you to connect Hireko again. If a tool reports insufficient permissions, ask your Hireko administrator for access.
-
-For the local helper and browser loopback sign-in, use the [Claude desktop plugin](https://github.com/Hireko-Harness-Public-Integration/claude_local_harness_hireko_plugin).
+For local sign-in, see the [Claude desktop plugin](https://github.com/Hireko-Harness-Public-Integration/claude_local_harness_hireko_plugin).
 
 [Privacy policy](https://hireko.ai/privacy) · [MIT license](LICENSE) · Support: developer_hireko@hireko.ai
