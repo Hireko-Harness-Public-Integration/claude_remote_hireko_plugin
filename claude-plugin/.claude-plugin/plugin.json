@@ -1,17 +1,20 @@
 {
   "name": "hireko-open-plugin",
   "version": "0.5.0",
-  "description": "Find jobs by title and open interview videos and summaries in Hireko. Participants accept recording terms first. The shared server also supports interview setup and candidate assessment results.",
+  "description": "Preview and create AI video interview links, find jobs by title or skill, and open recordings and summaries in Hireko. Participants accept audio and video recording terms before the interview.",
   "repository": "https://github.com/Hireko-Harness-Public-Integration/claude_remote_hireko_plugin",
   "homepage": "https://hireko.ai",
   "privacyPolicyUrl": "https://hireko.ai/privacy",
   "license": "MIT",
   "keywords": [
     "hireko",
-    "recruiting",
+    "video-interviews",
+    "interview-management",
+    "interview-scheduling",
     "job-search",
-    "interview-recordings",
-    "summaries"
+    "recordings",
+    "summaries",
+    "recruiting"
   ],
   "skills": "./skills/",
   "author": {
